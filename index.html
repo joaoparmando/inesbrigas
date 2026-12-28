@@ -3,22 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inês Brigas | Consultas de Psicologia Online</title>
+  <meta name="description" content="Consultas de Psicologia Clínica 100% Online por Inês Brigas. Acompanhamento em Português, Inglês e Espanhol, Terapia Focada nos Esquemas e Orientação de Carreira." />
+  <title>Inês Brigas | Psicologia Clínica Online</title>
+
+  <!-- Google Fonts: Cormorant Garamond (editorial) e Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
   <style>
+    /* ==========================================================================
+       DESIGN TOKENS & PALETA EDITORIAL CLÍNICA
+       ========================================================================== */
     :root {
-      --bg: #f8f9f7;
-      --surface: #ffffff;
-      --primary: #3b5c54;
-      --primary-dark: #2a433d;
-      --accent: #e8f0ed;
-      --text: #222927;
-      --muted: #5a6663;
-      --border: #dfe6e3;
-      --radius: 12px;
-      --max-w: 1040px;
+      --primary: #2F4D46;
+      --primary-light: #3F635A;
+      --primary-soft: #EBF0EE;
+      --bg: #F8F6F1;
+      --surface: #FFFFFF;
+      --sand: #ECE7DF;
+      --terracotta: #C48B71;
+      --terracotta-soft: #F7EFEA;
+      --text: #222A28;
+      --muted: #5A6763;
+      --border: #E2DDD4;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 4px 16px rgba(47, 77, 70, 0.05);
+      --shadow-md: 0 12px 32px rgba(47, 77, 70, 0.08);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1120px;
+      --transition: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
-    * {
+    /* Reset & Base */
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -26,544 +47,2283 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.2;
     }
 
     a {
       color: var(--primary);
       text-decoration: none;
+      transition: color var(--transition);
     }
 
-    a:hover {
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    .section-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(47, 77, 70, 0.18);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .btn-whatsapp {
+      background-color: #256B4E;
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1E573F;
+      transform: translateY(-1px);
+    }
+
+    /* Animação subtil de entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       1. CABEÇALHO FIXO (STICKY) & MENU MOBILE
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(248, 246, 241, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-desktop a.nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-desktop a.nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background: var(--terracotta);
+      transition: width var(--transition);
+    }
+
+    .nav-desktop a.nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-desktop a.nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.62rem 1.3rem;
+      font-size: 0.88rem;
+    }
+
+    /* Botão Hambúrguer */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      color: var(--primary);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem 1.75rem;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a.nav-link {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .mobile-drawer .btn {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       2. HERO
+       ========================================================================== */
+    .hero {
+      padding: 5.5rem 0 4rem;
+      position: relative;
+      background: radial-gradient(circle at 85% 15%, rgba(196, 139, 113, 0.12), transparent 45%),
+                  radial-gradient(circle at 10% 80%, rgba(47, 77, 70, 0.08), transparent 45%),
+                  var(--bg);
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.2vw, 3.85rem);
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.35rem;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--primary-light);
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 2.25rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.5rem;
+    }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-align: left;
+    }
+
+    .trust-item svg {
+      flex-shrink: 0;
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       3. SOBRE MIM & PERCURSO
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 3.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--primary);
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow-md);
+      border: 6px solid var(--surface);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fallback editorial elegante caso foto.jpg não exista */
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(155deg, #2F4D46 0%, #3F635A 60%, #263E38 100%);
+      color: #F8F6F1;
+      padding: 2.25rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .portrait-fallback.active {
+      display: flex;
+    }
+
+    .portrait-fallback::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(248, 246, 241, 0.22);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .botanical-svg {
+      position: absolute;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .botanical-top {
+      top: 18px;
+      right: 18px;
+      width: 110px;
+    }
+
+    .botanical-bottom {
+      bottom: 18px;
+      left: 18px;
+      width: 110px;
+      transform: rotate(180deg);
+    }
+
+    .monogram-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(196, 139, 113, 0.7);
+      background: rgba(248, 246, 241, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #F8F6F1;
+      margin-bottom: 1.4rem;
+    }
+
+    .fallback-name {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #FFFFFF;
+    }
+
+    .fallback-seal {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #E6C7B7;
+      margin-bottom: 1.25rem;
+    }
+
+    .fallback-langs {
+      display: inline-flex;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      color: #F8F6F1;
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      font-size: 1.02rem;
+    }
+
+    .about-quote {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.4rem;
+      background: var(--sand);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+
+    /* Percurso / Experiência */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .timeline-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-org {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       4. ÁREAS DE INTERVENÇÃO
+       ========================================================================== */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .area-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      transition: all var(--transition);
+    }
+
+    .area-card:hover {
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .area-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .area-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .area-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. COMO FUNCIONA & MODALIDADES DE CONSULTA
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .consultas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .consulta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .consulta-card.featured {
+      border: 1.5px solid var(--primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7F5 100%);
+    }
+
+    .consulta-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .consulta-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .consulta-meta {
+      font-size: 0.85rem;
+      color: var(--primary-light);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .consulta-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .consulta-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fees-note {
+      margin-top: 2rem;
+      padding: 1.15rem 1.5rem;
+      background: var(--sand);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .fees-note svg {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       6. PERGUNTAS FREQUENTES (FAQ ACORDEÃO)
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .faq-item[data-open="true"] {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      color: var(--terracotta);
+      transition: transform var(--transition);
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 1.5rem 1.4rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--sand);
+      padding-top: 1rem;
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      display: block;
+    }
+
+    /* ==========================================================================
+       7. PEDIR MARCAÇÃO (FORMULÁRIO INTERATIVO)
+       ========================================================================== */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .booking-info h2 {
+      font-size: clamp(2rem, 3.5vw, 2.65rem);
+      margin-bottom: 1rem;
+    }
+
+    .booking-info > p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-row strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .contact-row a,
+    .contact-row span {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .emergency-box {
+      background: var(--terracotta-soft);
+      border: 1px solid rgba(196, 139, 113, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .booking-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    textarea.form-control {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background: #FDF2F2;
+      border: 1px solid #F5C2C7;
+      color: #842029;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      color: var(--primary);
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-privacy-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .form-privacy-note a {
       text-decoration: underline;
     }
 
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    /* ==========================================================================
+       8. RODAPÉ PROFISSIONAL & IDENTIFICAÇÃO FISCAL
+       ========================================================================== */
+    .site-footer {
+      background: var(--primary);
+      color: #DCE6E3;
+      padding: 4.5rem 0 2.5rem;
+      font-size: 0.9rem;
     }
 
-    .nav-container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 2.5rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-desc {
+      color: #C7D6D2;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      max-width: 340px;
+    }
+
+    .fiscal-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: #E6EFEC;
+    }
+
+    .fiscal-box strong {
+      color: #FFFFFF;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #E6C7B7;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #DCE6E3;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .reclamacoes-card {
+      margin-top: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #FFFFFF;
+      color: #1B365D;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: transform var(--transition);
+    }
+
+    .reclamacoes-card:hover {
+      transform: translateY(-2px);
+      color: #1B365D;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
+      font-size: 0.82rem;
+      color: #B4C6C1;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
+    /* ==========================================================================
+       MODAL DA CENTRAL LEGAL (CONFORMIDADE IFTHENPAY)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(24, 38, 34, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.35rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+
+    .modal-header h3 {
+      font-size: 1.65rem;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--primary);
-      letter-spacing: -0.01em;
+      transition: background var(--transition);
     }
 
-    .brand span {
-      font-weight: 400;
+    .modal-close:hover {
+      background: var(--sand);
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.75rem 1.75rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .modal-tab {
+      background: none;
+      border: 1px solid transparent;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .modal-tab:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .modal-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .legal-pane {
+      display: none;
+    }
+
+    .legal-pane.active {
       display: block;
     }
 
-    nav {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
-    }
-
-    nav a {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    nav a:hover {
+    .legal-pane h4 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
       color: var(--primary);
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(180deg, var(--accent) 0%, var(--bg) 100%);
-      padding: 4.5rem 1.5rem 3.5rem;
-      text-align: center;
-    }
-
-    .hero-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
-      line-height: 1.2;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.6rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s ease, transform 0.1s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    .btn-secondary:hover {
-      background: var(--accent);
-      text-decoration: none;
-    }
-
-    /* Sections */
-    section {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem;
-    }
-
-    h2 {
-      font-size: 1.65rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 2rem;
-      max-width: 680px;
-    }
-
-    /* Grid Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-    }
-
-    .card h3 {
-      color: var(--primary);
-      font-size: 1.15rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--primary-dark);
-      font-weight: 700;
       margin-bottom: 0.9rem;
     }
 
-    /* Legal & Info Boxes */
-    .legal-section {
-      border-top: 1px solid var(--border);
+    .legal-pane p {
+      margin-bottom: 0.85rem;
     }
 
-    .legal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .legal-card h3 {
-      color: var(--primary-dark);
-      font-size: 1.15rem;
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-
-    .legal-card p,
-    .legal-card li {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .legal-card ul {
+    .legal-pane ul {
       padding-left: 1.25rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
+    .legal-pane li {
+      margin-bottom: 0.5rem;
     }
 
-    .info-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 0.2rem;
-    }
-
-    .info-item span {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .ral-box {
-      background: var(--accent);
-      border-left: 4px solid var(--primary);
+    .legal-highlight {
+      background: var(--bg);
+      border-left: 3px solid var(--terracotta);
       padding: 1rem 1.25rem;
-      border-radius: 6px;
-      margin-top: 0.75rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1rem 0;
+      color: var(--text);
     }
 
-    .reclamacoes-btn {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.65rem 1.2rem;
-      background: #1b365d;
-      color: #ffffff;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .minuta-box {
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary-light);
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 1rem 0;
     }
 
-    .reclamacoes-btn:hover {
-      background: #122540;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--primary-dark);
-      color: #dce6e3;
-      padding: 2.5rem 1.5rem;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    footer a {
-      color: #ffffff;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 3rem 1.25rem 2.5rem;
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .trust-bar {
+        grid-template-columns: repeat(2, 1fr);
       }
-      section {
-        padding: 2.5rem 1.25rem;
+      .about-grid,
+      .booking-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+      .portrait-frame {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .areas-grid,
+      .steps-grid,
+      .consultas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+      .areas-grid,
+      .steps-grid,
+      .consultas-grid,
+      .timeline-grid,
+      .form-grid,
+      .form-actions {
+        grid-template-columns: 1fr;
+      }
+      .trust-bar {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .trust-item {
+        justify-content: flex-start;
+      }
+      .booking-form-card {
+        padding: 1.5rem;
+      }
+      .modal-header,
+      .modal-tabs,
+      .modal-body {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <div class="brand">
-        Inês Brigas
-        <span>Psicologia Clínica Online</span>
-      </div>
-      <nav>
-        <a href="#servicos">Serviços</a>
-        <a href="#como-funciona">Como Funciona</a>
-        <a href="#termos">Termos e Prazos</a>
-        <a href="#privacidade">Privacidade</a>
-        <a href="#contactos">Contactos</a>
+  <!-- ========================================================================
+       1. CABEÇALHO FIXO
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand" aria-label="Inês Brigas — Psicologia Clínica Online">
+        <span class="brand-name">Inês Brigas</span>
+        <span class="brand-sub">Psicologia Online</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#areas" class="nav-link">Áreas de Intervenção</a>
+        <a href="#consultas" class="nav-link">Consultas</a>
+        <a href="#faq" class="nav-link">Perguntas</a>
+        <a href="#marcar" class="nav-link">Marcar Consulta</a>
+        <a href="#marcar" class="btn btn-primary nav-cta">Agendar Sessão</a>
       </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
     </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navegação mobile">
+      <a href="#sobre" class="nav-link mobile-link">Sobre</a>
+      <a href="#areas" class="nav-link mobile-link">Áreas de Intervenção</a>
+      <a href="#consultas" class="nav-link mobile-link">Consultas</a>
+      <a href="#faq" class="nav-link mobile-link">Perguntas Frequentes</a>
+      <a href="#marcar" class="nav-link mobile-link">Marcar Consulta</a>
+      <a href="#marcar" class="btn btn-primary mobile-link">Agendar Sessão</a>
+    </nav>
   </header>
 
-  <div class="hero">
-    <div class="hero-inner">
-      <span class="badge">Atendimento 100% Online · Videochamada Segura</span>
-      <h1>Acompanhamento Psicológico Online</h1>
-      <p>
-        Espaço confidencial de avaliação, intervenção e aconselhamento psicológico,
-        realizado exclusivamente em formato online para adultos e jovens adultos,
-        com total privacidade e flexibilidade.
-      </p>
-      <div class="btn-group">
-        <a href="mailto:inesbrigas@gmail.com?subject=Pedido%20de%20Marca%C3%A7%C3%A3o%20de%20Consulta%20Online" class="btn btn-primary">
-          Marcar Consulta por E-mail
-        </a>
-        <a href="tel:+351916617191" class="btn btn-secondary">
-          Contacto: +351 916 617 191
-        </a>
-      </div>
-    </div>
-  </div>
+  <main>
+    <!-- ======================================================================
+         2. SECÇÃO HERO
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            Consultas 100% Online · Adolescentes e Adultos
+          </div>
+          <h1>Um espaço <em>seguro e confidencial</em> para cuidar da sua saúde emocional</h1>
+          <p class="hero-subtitle">
+            Acompanhamento psicológico clínico 100% online em <strong>Português, Inglês e Espanhol</strong>,
+            orientado por prática baseada em evidência científica e Terapia Focada nos Esquemas — onde quer que esteja.
+          </p>
+          <div class="hero-actions">
+            <a href="#marcar" class="btn btn-primary">
+              Pedir Marcação
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#sobre" class="btn btn-outline">Conhecer o Percurso</a>
+          </div>
+        </div>
 
-  <section id="servicos">
-    <h2>Serviços Prestados</h2>
-    <p class="section-subtitle">
-      Todas as sessões decorrem em formato 100% online através de plataforma de videochamada encriptada, com duração aproximada de 50 minutos.
-    </p>
-    <div class="grid-3">
-      <div class="card">
-        <h3>Avaliação Psicológica Online</h3>
-        <p>
-          Sessão inicial dedicada à compreensão do pedido, historial clínico e definição de objetivos terapêuticos personalizados.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Acompanhamento Individual</h3>
-        <p>
-          Intervenção psicológica continuada (semanal ou quinzenal) orientada para gestão emocional, ansiedade, stress, autoestima e transições de vida.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Aconselhamento Psicológico</h3>
-        <p>
-          Sessões focadas em questões pontuais, tomada de decisão, desenvolvimento pessoal e estratégias práticas de bem-estar.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="como-funciona">
-    <h2>Como Funciona</h2>
-    <p class="section-subtitle">Processo simples e transparente desde a marcação até à realização da consulta.</p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="step-num">1</div>
-        <h3>Agendamento</h3>
-        <p>
-          O cliente solicita a marcação através do e-mail ou contacto telefónico, definindo-se em conjunto o dia e a hora da sessão online.
-        </p>
-      </div>
-      <div class="card">
-        <div class="step-num">2</div>
-        <h3>Pagamento Seguro</h3>
-        <p>
-          Após confirmação da disponibilidade, é enviado o pedido de pagamento (MB WAY, transferência bancária ou outros meios acordados) com emissão de fatura-recibo (isenta de IVA nos termos do Art.º 9.º do CIVA).
-        </p>
-      </div>
-      <div class="card">
-        <div class="step-num">3</div>
-        <h3>Realização da Consulta</h3>
-        <p>
-          O link de acesso à videochamada é enviado para o e-mail do cliente antes da hora agendada, garantindo total confidencialidade.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contactos" class="legal-section">
-    <h2>Identificação do Prestador de Serviços</h2>
-    <p class="section-subtitle">Informação fiscal e contactos oficiais para efeitos legais e de faturação.</p>
-    <div class="legal-card">
-      <div class="info-grid">
-        <div class="info-item">
-          <strong>Denominação Fiscal</strong>
-          <span>Inês Isabel Cristiano Brigas (ENI)</span>
-        </div>
-        <div class="info-item">
-          <strong>NIF</strong>
-          <span>250 398 389</span>
-        </div>
-        <div class="info-item">
-          <strong>Atividade / Regime Fiscal</strong>
-          <span>Psicólogos (CIRS 1010) · Isento de IVA ao abrigo do Art.º 9.º do CIVA</span>
-        </div>
-        <div class="info-item">
-          <strong>Morada Fiscal</strong>
-          <span>Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, Portugal</span>
-        </div>
-        <div class="info-item">
-          <strong>Telefone</strong>
-          <span><a href="tel:+351916617191">+351 916 617 191</a></span>
-        </div>
-        <div class="info-item">
-          <strong>Endereço de E-mail</strong>
-          <span><a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a></span>
+        <div class="trust-bar reveal">
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>100% Online por Videochamada</span>
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span>Português · English · Español</span>
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            <span>Mestre em Psicologia (FPCEUP)</span>
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Sigilo Profissional Garantido</span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="termos" class="legal-section">
-    <h2>Informação Legal Obrigatória</h2>
-    <p class="section-subtitle">
-      Termos e Condições, Prazos de Prestação de Serviços, Livre Resolução, RAL e Livro de Reclamações.
-    </p>
+    <!-- ======================================================================
+         3. SECÇÃO SOBRE MIM & PERCURSO
+         ====================================================================== -->
+    <section id="sobre" class="section section-alt">
+      <div class="container">
+        <div class="about-grid reveal">
+          <!-- Moldura editorial com foto.jpg e fallback automático para monograma IB -->
+          <div class="portrait-frame">
+            <img
+              src="foto.jpg"
+              alt="Inês Brigas, Psicóloga Clínica"
+              onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.add('active');"
+            />
+            <div class="portrait-fallback" id="portraitFallback" aria-label="Inês Brigas — Psicologia Clínica">
+              <svg class="botanical-svg botanical-top" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M100 10 C70 30, 50 60, 20 105" />
+                <path d="M78 30 C82 14, 96 14, 102 22 C94 34, 84 36, 78 30 Z" />
+                <path d="M60 52 C42 48, 36 58, 42 68 C54 68, 60 60, 60 52 Z" />
+                <path d="M44 74 C58 76, 64 88, 56 96 C44 92, 42 82, 44 74 Z" />
+              </svg>
+              <div class="monogram-circle">IB</div>
+              <div class="fallback-name">Inês Brigas</div>
+              <div class="fallback-seal">FPCEUP · Psicologia Clínica</div>
+              <div class="fallback-langs">PT · EN · ES</div>
+              <svg class="botanical-svg botanical-bottom" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M100 10 C70 30, 50 60, 20 105" />
+                <path d="M78 30 C82 14, 96 14, 102 22 C94 34, 84 36, 78 30 Z" />
+                <path d="M60 52 C42 48, 36 58, 42 68 C54 68, 60 60, 60 52 Z" />
+              </svg>
+            </div>
+          </div>
 
-    <div class="legal-card">
-      <h3>1. Termos e Condições de Prestação de Serviços</h3>
-      <ul>
-        <li>Os serviços disponibilizados consistem exclusivamente em consultas de psicologia em formato online, prestadas por Inês Isabel Cristiano Brigas.</li>
-        <li>Os valores das consultas variam consoante a tipologia do serviço (entre 10,00 € e 70,00 €), sendo o valor exato sempre comunicado e confirmado previamente ao cliente antes do agendamento definitivo.</li>
-        <li>Os serviços de psicologia estão isentos de IVA ao abrigo do artigo 9.º do Código do IVA (CIVA). Após cada pagamento é emitida a respetiva fatura-recibo eletrónica através do Portal das Finanças.</li>
-        <li>Os meios de pagamento aceites incluem MB WAY (processado via ifthenpay) e transferência bancária.</li>
-        <li>O cliente compromete-se a garantir uma ligação de internet estável e um local privado para a realização da sessão online.</li>
-      </ul>
-    </div>
+          <div class="about-text">
+            <span class="eyebrow">Sobre Mim</span>
+            <h2>Olá, sou a Inês Brigas</h2>
+            <p>
+              Sou psicóloga clínica, mestre em Psicologia pela Faculdade de Psicologia e de Ciências da Educação
+              da Universidade do Porto (FPCEUP). O meu trabalho centra-se em criar um espaço de escuta genuína,
+              sem julgamentos, onde possamos compreender juntos o que está a sentir e construir mudanças sustentáveis.
+            </p>
+            <p>
+              Na minha prática clínica — incluindo acompanhamento regular em contextos internacionais — trabalho
+              com base na <strong>Terapia Focada nos Esquemas (Schema Therapy)</strong> e em intervenções baseadas
+              em evidência científica. Ao longo dos últimos anos, acompanhei adolescentes, jovens adultos e adultos
+              em processos terapêuticos, orientação vocacional e de carreira, bem como em projetos comunitários e
+              escolares de prevenção e saúde mental.
+            </p>
+            <p>
+              Realizo consultas <strong>100% online em Português, Inglês e Espanhol</strong>, permitindo acompanhar
+              tanto quem vive em Portugal como portugueses no estrangeiro ou cidadãos internacionais que procuram
+              apoio psicológico na sua língua de conforto.
+            </p>
+            <blockquote class="about-quote">
+              “A terapia é um espaço de encontro consigo próprio — para compreender padrões antigos e ganhar liberdade para escolher novos caminhos.”
+            </blockquote>
+          </div>
+        </div>
 
-    <div class="legal-card">
-      <h3>2. Prazos e Condições de Prestação do Serviço</h3>
-      <ul>
-        <li><strong>Destino / Destinatários:</strong> Serviços prestados à distância (100% online) para clientes residentes em Portugal e no estrangeiro (língua portuguesa).</li>
-        <li><strong>Prazo de prestação:</strong> A consulta é agendada para a data e hora acordadas com o cliente, normalmente num prazo entre 1 e 7 dias úteis após o pedido de marcação. O link de acesso à videochamada é disponibilizado até 24 horas antes da sessão (ou de imediato em marcações para o próprio dia).</li>
-        <li><strong>Reagendamentos e cancelamentos:</strong> Alterações ou cancelamentos devem ser comunicados por e-mail ou telefone com uma antecedência mínima de 24 horas face à hora marcada. Cancelamentos efetuados com menos de 24 horas de antecedência ou faltas sem aviso prévio poderão estar sujeitos à cobrança da sessão reservada.</li>
-      </ul>
-    </div>
+        <!-- Percurso Profissional -->
+        <div class="timeline-grid reveal">
+          <article class="timeline-card">
+            <span class="timeline-year">2022 – Presente</span>
+            <h3>Psicóloga Clínica</h3>
+            <div class="timeline-org">Prática Clínica &amp; Trasesa</div>
+            <p>
+              Acompanhamento terapêutico e aconselhamento psicológico regular com recurso à Terapia Focada nos
+              Esquemas, realizando sessões em Português, Inglês e Espanhol.
+            </p>
+          </article>
 
-    <div class="legal-card">
-      <h3>3. Direito de Livre Resolução (Decreto-Lei n.º 24/2014, de 14 de fevereiro)</h3>
-      <p>
-        Nos termos do artigo 10.º do Decreto-Lei n.º 24/2014, de 14 de fevereiro (contratos celebrados à distância), o consumidor tem o direito de resolver livremente o contrato no prazo de <strong>14 dias de calendário</strong> a contar da data da celebração do contrato, sem necessidade de indicar o motivo.
-      </p>
-      <p>
-        Para exercer o direito de livre resolução, o cliente deve comunicar a sua decisão de forma inequívoca por escrito para o endereço de e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>. Em caso de resolução válida antes da prestação do serviço, o reembolso integral do montante pago será efetuado pelo mesmo meio de pagamento utilizado na transação inicial, no prazo máximo de 14 dias.
-      </p>
-      <p>
-        <strong>Exceção legal (Artigo 17.º, n.º 1, alínea a) do DL n.º 24/2014):</strong> O direito de livre resolução não se aplica após a consulta ter sido integralmente prestada, quando a execução tenha tido início com o prévio consentimento expresso do consumidor e com o reconhecimento de que perde o direito de livre resolução se o contrato tiver sido plenamente executado.
-      </p>
-    </div>
+          <article class="timeline-card">
+            <span class="timeline-year">2021 – 2022</span>
+            <h3>Psicóloga Júnior</h3>
+            <div class="timeline-org">APAV — Apoio à Vítima</div>
+            <p>
+              Conceção, implementação e avaliação de programas baseados em evidência para prevenção da violência em
+              contexto escolar, incluindo elaboração de manual técnico para profissionais.
+            </p>
+          </article>
 
-    <div class="legal-card">
-      <h3>4. Resolução Alternativa de Litígios de Consumo (RAL)</h3>
-      <p>
-        Em caso de litígio de consumo, nos termos da Lei n.º 144/2015, de 8 de setembro, o consumidor pode recorrer a uma Entidade de Resolução Alternativa de Litígios de Consumo (RAL). A entidade territorialmente competente para a área de Matosinhos / Grande Porto é:
-      </p>
-      <div class="ral-box">
-        <strong>CICAP — Centro de Informação de Consumo e Arbitragem do Porto</strong><br />
-        Rua Damião de Góis, 31, Loja 6, 4050-225 Porto<br />
-        Telefone: +351 225 508 349 / +351 225 029 791 | E-mail: cicap@cicap.pt<br />
-        Website: <a href="https://www.cicap.pt" target="_blank" rel="noopener noreferrer">www.cicap.pt</a>
+          <article class="timeline-card">
+            <span class="timeline-year">2020 – 2022</span>
+            <h3>Orientação &amp; Carreira</h3>
+            <div class="timeline-org">Prática Independente &amp; Saúde em Diálogo</div>
+            <p>
+              Aconselhamento de carreira, definição de objetivos e orientação vocacional para adolescentes e adultos;
+              apoio comunitário em saúde mental no projeto Espaço Saúde 360º (2021).
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <span class="timeline-year">2013 – 2019</span>
+            <h3>Mestrado em Psicologia</h3>
+            <div class="timeline-org">FPCEUP · Universidade do Porto</div>
+            <p>
+              Formação académica na Universidade do Porto, complementada por estágio em contexto escolar no
+              Agrupamento de Escolas Aurélia de Sousa (avaliação psicológica e mentoria).
+            </p>
+          </article>
+        </div>
       </div>
-      <p style="margin-top: 0.75rem;">
-        Mais informações no Portal do Consumidor em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>.
-      </p>
-    </div>
+    </section>
 
-    <div class="legal-card">
-      <h3>5. Livro de Reclamações Eletrónico</h3>
-      <p>
-        Em cumprimento da legislação em vigor, disponibiliza-se o acesso direto à Plataforma do Livro de Reclamações Eletrónico:
-      </p>
-      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" class="reclamacoes-btn">
-        Aceder ao Livro de Reclamações Eletrónico
-      </a>
-    </div>
+    <!-- ======================================================================
+         4. ÁREAS DE INTERVENÇÃO
+         ====================================================================== -->
+    <section id="areas" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">Áreas de Intervenção</span>
+          <h2>Como posso ajudar</h2>
+          <p>
+            Cada processo terapêutico é único e adaptado ao ritmo, história e objetivos de cada pessoa —
+            para adolescentes, jovens adultos e adultos.
+          </p>
+        </div>
 
-    <div class="legal-card" id="privacidade">
-      <h3>6. Política de Privacidade e Proteção de Dados (RGPD)</h3>
-      <p>
-        <strong>Responsável pelo Tratamento:</strong> Inês Isabel Cristiano Brigas (NIF 250398389), com domicílio fiscal em Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, contactável através de <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>.
-      </p>
-      <ul>
-        <li><strong>Finalidade e fundamento jurídico:</strong> Os dados pessoais recolhidos (nome, contactos, NIF para faturação e dados clínicos estritamente necessários) destinam-se exclusivamente à gestão de marcações, prestação de cuidados psicológicos, cumprimento de obrigações fiscais e gestão de pagamentos (Regulamento (UE) 2016/679 — RGPD e Lei n.º 58/2019).</li>
-        <li><strong>Sigilo profissional:</strong> Toda a informação partilhada em contexto clínico está protegida pelo estrito dever de sigilo profissional da psicologia.</li>
-        <li><strong>Partilha com terceiros:</strong> Os dados não são vendidos nem cedidos a terceiros para fins comerciais, sendo apenas transmitidos quando legalmente obrigatório (Autoridade Tributária) ou estritamente necessário ao processamento de pagamentos (ex.: ifthenpay).</li>
-        <li><strong>Prazo de conservação:</strong> Os dados de faturação são conservados pelo prazo legal obrigatório de 10 anos; os restantes dados apenas durante o período necessário à prestação do serviço e cumprimento de obrigações legais.</li>
-        <li><strong>Direitos do titular:</strong> Pode exercer a qualquer momento os direitos de acesso, retificação, apagamento, limitação ou oposição ao tratamento através do e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>, assistindo-lhe ainda o direito de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>).</li>
-      </ul>
-    </div>
-  </section>
+        <div class="areas-grid reveal">
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+            </div>
+            <h3>Ansiedade, Stress e Burnout</h3>
+            <p>
+              Estratégias práticas e trabalho emocional profundo para gerir sobrecarga mental, preocupações
+              persistentes, esgotamento profissional e sintomas físicos de ansiedade.
+            </p>
+          </article>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <strong>Inês Isabel Cristiano Brigas</strong> · Psicologia Clínica Online · NIF 250398389<br />
-        Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta · +351 916 617 191 · inesbrigas@gmail.com
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3>Terapia Focada nos Esquemas</h3>
+            <p>
+              Identificação e transformação de padrões emocionais e relacionais repetitivos com origem na história
+              de vida, promovendo respostas mais saudáveis e conscientes.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <h3>Autoestima e Regulação Emocional</h3>
+            <p>
+              Fortalecimento da autoconfiança, gestão da autocrítica, definição de limites saudáveis e
+              desenvolvimento de maior clareza e equilíbrio emocional no dia a dia.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </div>
+            <h3>Orientação Vocacional e de Carreira</h3>
+            <p>
+              Apoio a adolescentes e adultos em escolhas académicas, transições profissionais, definição de
+              objetivos e alinhamento entre valores pessoais e percurso profissional.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M13 5l7 7-7 7"></path></svg>
+            </div>
+            <h3>Transições de Vida e Adaptação</h3>
+            <p>
+              Acompanhamento em momentos de mudança — emigração, adaptação cultural de expatriados, mudanças
+              familiares, luto ou novos ciclos pessoais.
+            </p>
+          </article>
+
+          <article class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3>Sessões em Português, Inglês e Espanhol</h3>
+            <p>
+              Atendimento fluente em três idiomas, garantindo que se expressa com naturalidade e profundidade na
+              língua em que se sente mais confortável.
+            </p>
+          </article>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#termos">Termos e Condições</a>
-        <a href="#privacidade">Política de Privacidade</a>
-        <a href="https://www.cicap.pt" target="_blank" rel="noopener noreferrer">RAL (CICAP)</a>
-        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer">Livro de Reclamações</a>
+    </section>
+
+    <!-- ======================================================================
+         5. COMO FUNCIONA & MODALIDADES DE CONSULTA
+         ====================================================================== -->
+    <section id="consultas" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">Consultas Online</span>
+          <h2>Como funciona o acompanhamento</h2>
+          <p>
+            Um processo simples, transparente e totalmente online, pensado para se adaptar à sua rotina com
+            o mesmo rigor e confidencialidade de um consultório físico.
+          </p>
+        </div>
+
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <h3>Pedido de Marcação</h3>
+            <p>
+              Envie o seu pedido através do formulário abaixo, por WhatsApp ou por e-mail. Responderei com as
+              disponibilidades de horário (habitualmente entre 1 e 7 dias úteis).
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <h3>Confirmação e Pagamento</h3>
+            <p>
+              Após acordarmos o dia, hora e valor exato da sessão, recebe o pedido de pagamento seguro
+              (MB WAY ou transferência bancária) e a respetiva fatura-recibo (isenta de IVA).
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <h3>Sessão por Videochamada</h3>
+            <p>
+              Até 24 horas antes da consulta (ou de imediato em marcações no próprio dia), recebe o link
+              privado de videochamada. Cada sessão tem a duração de 50 minutos.
+            </p>
+          </div>
+        </div>
+
+        <div class="consultas-grid reveal">
+          <article class="consulta-card featured">
+            <span class="consulta-tag">Mais Procurada</span>
+            <h3>Avaliação e Acompanhamento Psicológico Individual</h3>
+            <div class="consulta-meta">50 minutos · 100% Online · PT / EN / ES</div>
+            <p>
+              Destinada a adolescentes e adultos. Inclui avaliação inicial do pedido, definição conjunta de
+              objetivos terapêuticos e acompanhamento regular (semanal ou quinzenal), integrando Terapia
+              Focada nos Esquemas.
+            </p>
+            <div class="consulta-footer">
+              <span>Honorários confirmados na marcação</span>
+              <a href="#marcar">Marcar &rarr;</a>
+            </div>
+          </article>
+
+          <article class="consulta-card">
+            <span class="consulta-tag">Foco &amp; Decisão</span>
+            <h3>Aconselhamento Psicológico e Orientação de Carreira</h3>
+            <div class="consulta-meta">50 minutos · 100% Online · PT / EN / ES</div>
+            <p>
+              Sessões focadas em escolhas vocacionais, transição de carreira, clarificação de objetivos e
+              estratégias práticas para ultrapassar bloqueios ou decisões importantes.
+            </p>
+            <div class="consulta-footer">
+              <span>Honorários confirmados na marcação</span>
+              <a href="#marcar">Marcar &rarr;</a>
+            </div>
+          </article>
+
+          <article class="consulta-card">
+            <span class="consulta-tag">Acesso Inclusivo</span>
+            <h3>Modalidade de Tarifa Social / Estudantes</h3>
+            <div class="consulta-meta">50 minutos · Sob avaliação · Vagas limitadas</div>
+            <p>
+              Pensada para estudantes do ensino superior ou pessoas em situação de vulnerabilidade económica
+              que necessitam de acompanhamento psicológico continuado a um valor ajustado.
+            </p>
+            <div class="consulta-footer">
+              <span>Valores desde 10 € (sob avaliação)</span>
+              <a href="#marcar">Consultar &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="fees-note reveal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <div>
+            <strong>Transparência de Honorários e Faturação:</strong> Os honorários das consultas situam-se entre
+            <strong>10,00 € e 70,00 €</strong> consoante a modalidade, sendo o valor exato sempre comunicado e
+            confirmado previamente antes da marcação definitiva. Os serviços de psicologia estão isentos de IVA ao
+            abrigo do <strong>Art.º 9.º do CIVA</strong>, com emissão de fatura-recibo eletrónica em cada pagamento.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PERGUNTAS FREQUENTES (FAQ)
+         ====================================================================== -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">Esclarecimentos</span>
+          <h2>Perguntas Frequentes</h2>
+          <p>Respostas diretas às dúvidas mais comuns antes de iniciar o acompanhamento psicológico online.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Como decorre a primeira consulta?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              A primeira sessão é um momento acolhedor de conhecimento mútuo. Conversamos sobre o que o trouxe à
+              consulta, o seu contexto atual e o que gostaria de trabalhar. No final, definimos em conjunto a
+              frequência recomendada (habitualmente semanal ou quinzenal) e o plano de acompanhamento.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Em que idiomas são realizadas as sessões?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              As consultas podem ser realizadas em <strong>Português</strong>, <strong>Inglês</strong> (fluente/nativo)
+              ou <strong>Espanhol</strong> (nível avançado). Basta indicar a sua preferência no pedido de marcação.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Quais os meios de pagamento e como funciona a faturação?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Os pagamentos são realizados de forma segura por <strong>MB WAY</strong> (processado via ifthenpay) ou
+              <strong>transferência bancária</strong>. Após cada pagamento é emitida fatura-recibo eletrónica através
+              do Portal das Finanças, isenta de IVA ao abrigo do Art.º 9.º do CIVA (dedutível em IRS como despesa de saúde).
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Como funcionam os cancelamentos ou reagendamentos?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Pode reagendar ou cancelar a sua consulta sem qualquer custo desde que avise por e-mail ou WhatsApp
+              com uma antecedência mínima de <strong>24 horas</strong>. Cancelamentos com menos de 24 horas ou faltas
+              sem aviso prévio poderão estar sujeitos à cobrança da sessão reservada.
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Atende pessoas nas Ilhas ou a viver no estrangeiro?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Sim. Por ser um serviço 100% online, acompanho pessoas em <strong>Portugal Continental</strong>, nas
+              <strong>Regiões Autónomas da Madeira e dos Açores</strong> e no <strong>estrangeiro</strong>, sem
+              qualquer custo adicional. Os horários de referência seguem o fuso horário de Portugal Continental (WET/WEST).
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Este acompanhamento serve para situações de emergência?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Não. O acompanhamento psicológico online não substitui serviços de urgência médica ou psiquiátrica.
+              Em caso de crise aguda ou emergência, contacte de imediato o <strong>112</strong> ou a linha de
+              aconselhamento psicológico do <strong>SNS 24 (808 24 24 24)</strong>, disponível 24 horas por dia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PEDIR MARCAÇÃO
+         ====================================================================== -->
+    <section id="marcar" class="section section-alt">
+      <div class="container">
+        <div class="booking-grid reveal">
+          <div class="booking-info">
+            <span class="eyebrow">Contacto &amp; Agendamento</span>
+            <h2>Dê o primeiro passo ao seu ritmo</h2>
+            <p>
+              Preencha o formulário ao lado para enviar o seu pedido de marcação diretamente por WhatsApp ou por
+              e-mail. Respondo habitualmente em menos de 24 horas úteis.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div>
+                  <strong>E-mail</strong>
+                  <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div>
+                  <strong>Telefone / WhatsApp</strong>
+                  <a href="tel:+351916617191">+351 916 617 191</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div>
+                  <strong>Horário de Resposta &amp; Idiomas</strong>
+                  <span>Dias úteis · Português, Inglês e Espanhol</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="emergency-box">
+              <strong>Nota importante:</strong> Em situações de emergência ou risco imediato, ligue
+              <strong>112</strong> ou contacte o <strong>SNS 24 (808 24 24 24)</strong>.
+            </div>
+          </div>
+
+          <div class="booking-form-card">
+            <form id="bookingForm" novalidate>
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">Nome *</label>
+                  <input type="text" id="clientName" class="form-control" placeholder="O seu nome" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientEmail">E-mail *</label>
+                  <input type="email" id="clientEmail" class="form-control" placeholder="exemplo@email.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientLang">Idioma da Consulta</label>
+                  <select id="clientLang" class="form-control">
+                    <option value="Português">Português</option>
+                    <option value="Inglês (English)">Inglês (English)</option>
+                    <option value="Espanhol (Español)">Espanhol (Español)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="clientType">Tipo de Pedido</label>
+                  <select id="clientType" class="form-control">
+                    <option value="1.ª Consulta / Acompanhamento Psicológico">1.ª Consulta / Acompanhamento</option>
+                    <option value="Aconselhamento / Orientação de Carreira">Orientação de Carreira</option>
+                    <option value="Tarifa Social / Estudantes">Tarifa Social / Estudantes</option>
+                    <option value="Pedido de Informação">Pedido de Informação</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="clientSchedule">Preferência de Horário</label>
+                  <select id="clientSchedule" class="form-control">
+                    <option value="Manhã (Portugal Continental)">Manhã (Portugal Continental)</option>
+                    <option value="Tarde (Portugal Continental)">Tarde (Portugal Continental)</option>
+                    <option value="Final do dia">Final do dia</option>
+                    <option value="Flexível">Flexível</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="clientMessage">Breve mensagem (opcional)</label>
+                  <textarea id="clientMessage" class="form-control" placeholder="Pode partilhar brevemente o motivo do contacto ou alguma dúvida..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="sendWhatsAppBtn" class="btn btn-whatsapp">
+                  Enviar por WhatsApp
+                </button>
+                <button type="button" id="sendEmailBtn" class="btn btn-primary">
+                  Enviar por E-mail
+                </button>
+              </div>
+
+              <p class="form-privacy-note">
+                Ao contactar, os seus dados são tratados sob estrito sigilo profissional de acordo com a nossa
+                <a href="#privacidade" data-legal-open="privacidade">Política de Proteção de Dados</a>.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. RODAPÉ PROFISSIONAL + IDENTIFICAÇÃO FISCAL SEMPRE VISÍVEL
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Inês Brigas</div>
+          <p class="footer-desc">
+            Consultório de Psicologia Clínica 100% Online. Acompanhamento em Português, Inglês e Espanhol
+            para adolescentes, jovens adultos e adultos.
+          </p>
+          <div class="fiscal-box">
+            <strong>Identificação do Prestador de Serviços:</strong><br />
+            Inês Isabel Cristiano Brigas (Empresário em Nome Individual)<br />
+            <strong>NIF:</strong> 250 398 389 · <strong>Atividade:</strong> Psicólogos (CIRS 1010)<br />
+            <strong>Regime IVA:</strong> Isento ao abrigo do Art.º 9.º do CIVA<br />
+            <strong>Morada Fiscal:</strong> Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, Portugal<br />
+            <strong>Telefone:</strong> +351 916 617 191 · <strong>E-mail:</strong> inesbrigas@gmail.com
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informação Legal</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-legal-open="termos">Termos e Condições</button></li>
+            <li><button type="button" data-legal-open="prazos">Prazos e Condições de Prestação</button></li>
+            <li><button type="button" data-legal-open="livre-resolucao">Direito de Livre Resolução (DL 24/2014)</button></li>
+            <li><button type="button" data-legal-open="ral">Resolução Alternativa de Litígios (RAL / CICAP)</button></li>
+            <li><button type="button" data-legal-open="privacidade">Política de Proteção de Dados (RGPD)</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação &amp; Reclamações</h4>
+          <ul class="footer-links">
+            <li><a href="#sobre">Sobre Mim</a></li>
+            <li><a href="#areas">Áreas de Intervenção</a></li>
+            <li><a href="#consultas">Consultas e Valores</a></li>
+            <li><a href="#faq">Perguntas Frequentes</a></li>
+            <li><a href="#marcar">Pedir Marcação</a></li>
+          </ul>
+
+          <a
+            href="https://www.livroreclamacoes.pt/Inicio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reclamacoes-card"
+            aria-label="Aceder ao Livro de Reclamações Eletrónico (abre numa nova janela)"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Livro de Reclamações Eletrónico
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> Inês Isabel Cristiano Brigas. Todos os direitos reservados.</span>
+        <span>Pagamentos online processados com segurança via MB WAY (ifthenpay) e transferência bancária.</span>
       </div>
     </div>
   </footer>
 
+  <!-- ========================================================================
+       MODAL DA CENTRAL LEGAL (5 SEPARADORES + ACESSIBILIDADE)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="legalModalTitle">Informação Legal e Conformidade</h3>
+        <button type="button" class="modal-close" id="legalModalClose" aria-label="Fechar janela legal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Secções legais">
+        <button type="button" class="modal-tab active" role="tab" data-tab="termos" aria-selected="true">Termos e Condições</button>
+        <button type="button" class="modal-tab" role="tab" data-tab="prazos" aria-selected="false">Prazos e Destinos</button>
+        <button type="button" class="modal-tab" role="tab" data-tab="livre-resolucao" aria-selected="false">Livre Resolução</button>
+        <button type="button" class="modal-tab" role="tab" data-tab="ral" aria-selected="false">RAL (CICAP)</button>
+        <button type="button" class="modal-tab" role="tab" data-tab="privacidade" aria-selected="false">Proteção de Dados</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. TERMOS E CONDIÇÕES -->
+        <div class="legal-pane active" id="pane-termos" role="tabpanel">
+          <h4>1. Termos e Condições de Prestação de Serviços</h4>
+          <p>
+            O presente website destina-se à divulgação e agendamento de serviços de psicologia clínica em formato
+            <strong>100% online</strong>, prestados por <strong>Inês Isabel Cristiano Brigas</strong> (Empresário em Nome
+            Individual, NIF 250 398 389, CIRS 1010 — Psicólogos), com domicílio fiscal na Rua Nova do Seixo 661,
+            2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, Portugal.
+          </p>
+          <ul>
+            <li><strong>Honorários:</strong> Os valores das consultas situam-se entre <strong>10,00 € e 70,00 €</strong> consoante a modalidade acordada (acompanhamento individual, orientação de carreira ou tarifa social), sendo o montante exato sempre comunicado e confirmado previamente ao cliente antes do agendamento definitivo.</li>
+            <li><strong>Regime Fiscal e Faturação:</strong> Os serviços de psicologia clínica estão isentos de IVA ao abrigo do artigo 9.º do Código do IVA (CIVA). Após cada pagamento, é emitida a respetiva fatura-recibo eletrónica através do Portal das Finanças.</li>
+            <li><strong>Meios de Pagamento:</strong> São aceites pagamentos por <strong>MB WAY</strong> (processados de forma segura através da entidade de pagamentos <strong>ifthenpay</strong>) e por transferência bancária.</li>
+            <li><strong>Condições Técnicas e Privacidade:</strong> O cliente compromete-se a assegurar uma ligação à internet estável e um espaço reservado que garanta a privacidade durante a videochamada.</li>
+            <li><strong>Situações de Emergência:</strong> O acompanhamento psicológico online não substitui cuidados médicos ou psiquiátricos de urgência. Em caso de emergência, deverá contactar o <strong>112</strong> ou o <strong>SNS 24 (808 24 24 24)</strong>.</li>
+            <li><strong>Lei Aplicável:</strong> Os presentes Termos e Condições regem-se pela legislação portuguesa em vigor.</li>
+          </ul>
+        </div>
+
+        <!-- 2. PRAZOS E CONDIÇÕES DE PRESTAÇÃO -->
+        <div class="legal-pane" id="pane-prazos" role="tabpanel">
+          <h4>2. Prazos e Condições de Prestação de Serviços</h4>
+          <p>
+            Os serviços são prestados exclusivamente à distância, por videochamada encriptada, com duração
+            aproximada de 50 minutos por sessão.
+          </p>
+          <ul>
+            <li><strong>Destinos e Destinatários:</strong> Serviço disponível para clientes residentes em <strong>Portugal Continental</strong>, <strong>Regiões Autónomas da Madeira e dos Açores</strong> e no <strong>Estrangeiro</strong> (consultas disponíveis em Português, Inglês e Espanhol).</li>
+            <li><strong>Custos de Envio / Entrega:</strong> Não existem custos de envio ou deslocação, uma vez que a prestação do serviço é integralmente digital.</li>
+            <li><strong>Fuso Horário de Referência:</strong> Todos os agendamentos têm como referência o fuso horário de Portugal Continental (WET/WEST).</li>
+            <li><strong>Prazo de Agendamento e Acesso:</strong> A consulta é agendada para a data e hora acordadas com o cliente, habitualmente num prazo entre <strong>1 e 7 dias úteis</strong> após o pedido de marcação. O link privado de acesso à videochamada é enviado para o e-mail do cliente até 24 horas antes da sessão (ou de imediato em marcações efetuadas para o próprio dia).</li>
+            <li><strong>Cancelamentos e Reagendamentos:</strong> Qualquer alteração ou cancelamento deve ser comunicado por e-mail (<a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>) ou telefone/WhatsApp (+351 916 617 191) com uma antecedência mínima de <strong>24 horas</strong>. Cancelamentos com menos de 24 horas de antecedência ou faltas sem aviso prévio poderão estar sujeitos à cobrança da sessão reservada.</li>
+          </ul>
+        </div>
+
+        <!-- 3. DIREITO DE LIVRE RESOLUÇÃO -->
+        <div class="legal-pane" id="pane-livre-resolucao" role="tabpanel">
+          <h4>3. Direito de Livre Resolução (Decreto-Lei n.º 24/2014)</h4>
+          <p>
+            Nos termos do <strong>artigo 10.º do Decreto-Lei n.º 24/2014, de 14 de fevereiro</strong> (contratos
+            celebrados à distância), o consumidor tem o direito de resolver livremente o contrato no prazo de
+            <strong>14 dias de calendário</strong> a contar da data da celebração do contrato, sem necessidade de
+            indicar o motivo e <strong>sem quaisquer custos para o consumidor</strong>.
+          </p>
+          <p>
+            Em caso de exercício válido do direito de livre resolução antes da prestação do serviço, será efetuado o
+            reembolso integral do montante pago, através do mesmo meio de pagamento utilizado na transação inicial,
+            no prazo máximo de 14 dias a contar da receção da comunicação.
+          </p>
+
+          <div class="minuta-box">
+            <strong>Minuta de Formulário de Livre Resolução (enviar para inesbrigas@gmail.com):</strong><br /><br />
+            <em>
+              Para: Inês Isabel Cristiano Brigas — Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta (inesbrigas@gmail.com)<br />
+              Pela presente comunico que resolvo o meu contrato de prestação do seguinte serviço: [indicar consulta/modalidade].<br />
+              Data do pedido / pagamento: [dd/mm/aaaa]<br />
+              Nome do consumidor: [Nome completo]<br />
+              E-mail de contacto: [E-mail]<br />
+              Data: [dd/mm/aaaa]
+            </em>
+          </div>
+
+          <div class="legal-highlight">
+            <strong>Exceção Legal (Artigo 17.º, n.º 1, alínea a) do DL n.º 24/2014):</strong> O direito de livre
+            resolução não se aplica após a consulta ter sido integralmente prestada, quando a execução tenha tido
+            início com o prévio consentimento expresso do consumidor e com o reconhecimento de que perde o direito
+            de livre resolução se o contrato tiver sido plenamente executado.
+          </div>
+        </div>
+
+        <!-- 4. RAL (CICAP) & LIVRO DE RECLAMAÇÕES -->
+        <div class="legal-pane" id="pane-ral" role="tabpanel">
+          <h4>4. Resolução Alternativa de Litígios de Consumo (RAL)</h4>
+          <p>
+            Em caso de litígio de consumo, nos termos da <strong>Lei n.º 144/2015, de 8 de setembro</strong>, o
+            consumidor pode recorrer a uma Entidade de Resolução Alternativa de Litígios de Consumo (RAL). A
+            entidade territorialmente competente para a área de Matosinhos / Grande Porto é:
+          </p>
+
+          <div class="legal-highlight">
+            <strong>CICAP — Centro de Informação de Consumo e Arbitragem do Porto</strong><br />
+            Rua Damião de Góis, 31, Loja 6, 4050-225 Porto<br />
+            Telefone: +351 225 508 349 / +351 225 029 791<br />
+            E-mail: <a href="mailto:cicap@cicap.pt">cicap@cicap.pt</a><br />
+            Website: <a href="https://www.cicap.pt" target="_blank" rel="noopener noreferrer">www.cicap.pt</a>
+          </div>
+
+          <p>
+            Mais informações sobre entidades de Resolução Alternativa de Litígios encontram-se disponíveis no Portal
+            do Consumidor em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>.
+          </p>
+
+          <p>
+            <strong>Livro de Reclamações Eletrónico:</strong> Em cumprimento da legislação em vigor, disponibiliza-se
+            o acesso direto à plataforma oficial em
+            <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer">www.livroreclamacoes.pt</a>.
+          </p>
+        </div>
+
+        <!-- 5. POLÍTICA DE PROTEÇÃO DE DADOS (RGPD) -->
+        <div class="legal-pane" id="pane-privacidade" role="tabpanel">
+          <h4>5. Política de Proteção de Dados (RGPD)</h4>
+          <p>
+            <strong>Responsável pelo Tratamento:</strong> Inês Isabel Cristiano Brigas (NIF 250 398 389), com domicílio
+            fiscal em Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, contactável através do
+            e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>.
+          </p>
+          <ul>
+            <li><strong>Finalidades e Bases Legais:</strong> Os dados pessoais recolhidos (nome, contactos, NIF para faturação e dados relativos à saúde estritamente necessários) são tratados ao abrigo dos artigos 6.º e 9.º do Regulamento (UE) 2016/679 (RGPD) e da Lei n.º 58/2019, exclusivamente para gestão de agendamentos, prestação de cuidados psicológicos, cumprimento de obrigações fiscais e processamento de pagamentos.</li>
+            <li><strong>Sigilo Profissional:</strong> Toda a informação partilhada em contexto clínico está sujeita ao estrito dever de sigilo profissional da psicologia.</li>
+            <li><strong>Partilha com Terceiros:</strong> Os dados nunca são vendidos nem cedidos para fins comerciais. Apenas são comunicados quando legalmente exigido (Autoridade Tributária) ou estritamente necessário à execução de pagamentos (ex.: ifthenpay).</li>
+            <li><strong>Prazo de Conservação:</strong> Os documentos de faturação são conservados pelo prazo legal obrigatório de 10 anos; os restantes dados apenas durante o período necessário à prestação do serviço e cumprimento de obrigações legais.</li>
+            <li><strong>Cookies e Alojamento:</strong> Este website <strong>não utiliza cookies de rastreio, publicidade ou marketing</strong>. O alojamento estático (GitHub Pages) poderá registar temporariamente dados técnicos de acesso (como o endereço IP) por motivos estritos de segurança e funcionamento da infraestrutura.</li>
+            <li><strong>Direitos do Titular:</strong> Pode exercer os direitos de acesso, retificação, apagamento, limitação, oposição ou portabilidade através do e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>. Assiste-lhe ainda o direito de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT EMBUTIDO (MENU MOBILE, FAQ, FORMULÁRIO, MODAL LEGAL)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Atualizar ano no rodapé
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 1. MENU MOBILE
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. ACORDEÃO FAQ
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function () {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          // Fechar outros itens para manter a leitura limpa
+          faqItems.forEach(function (other) {
+            other.setAttribute('data-open', 'false');
+            const otherBtn = other.querySelector('.faq-trigger');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // 3. FORMULÁRIO DE MARCAÇÃO (WHATSAPP & E-MAIL)
+      const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
+      const sendEmailBtn = document.getElementById('sendEmailBtn');
+      const formFeedback = document.getElementById('formFeedback');
+
+      function getBookingData() {
+        const name = (document.getElementById('clientName').value || '').trim();
+        const email = (document.getElementById('clientEmail').value || '').trim();
+        const lang = document.getElementById('clientLang').value;
+        const type = document.getElementById('clientType').value;
+        const schedule = document.getElementById('clientSchedule').value;
+        const message = (document.getElementById('clientMessage').value || '').trim();
+
+        if (!name || !email) {
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = 'Por favor, preencha pelo menos o seu nome e endereço de e-mail para podermos responder ao pedido.';
+          return null;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = 'Por favor, introduza um endereço de e-mail válido.';
+          return null;
+        }
+
+        formFeedback.className = 'form-feedback success';
+        formFeedback.textContent = 'A abrir a aplicação de contacto com o seu pedido preenchido...';
+        return { name, email, lang, type, schedule, message };
+      }
+
+      if (sendWhatsAppBtn) {
+        sendWhatsAppBtn.addEventListener('click', function () {
+          const data = getBookingData();
+          if (!data) return;
+
+          const text = [
+            'Olá Inês, gostaria de fazer um pedido de marcação de consulta online:',
+            '',
+            'Nome: ' + data.name,
+            'E-mail: ' + data.email,
+            'Idioma preferido: ' + data.lang,
+            'Tipo de pedido: ' + data.type,
+            'Preferência de horário: ' + data.schedule,
+            data.message ? 'Mensagem: ' + data.message : ''
+          ].filter(Boolean).join('\n');
+
+          const url = 'https://wa.me/351916617191?text=' + encodeURIComponent(text);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      if (sendEmailBtn) {
+        sendEmailBtn.addEventListener('click', function () {
+          const data = getBookingData();
+          if (!data) return;
+
+          const subject = 'Pedido de Marcação — ' + data.type + ' (' + data.name + ')';
+          const body = [
+            'Olá Inês,',
+            '',
+            'Gostaria de solicitar a marcação de uma consulta online:',
+            '',
+            'Nome: ' + data.name,
+            'E-mail: ' + data.email,
+            'Idioma preferido: ' + data.lang,
+            'Tipo de pedido: ' + data.type,
+            'Preferência de horário: ' + data.schedule,
+            data.message ? '\nMensagem:\n' + data.message : '',
+            '',
+            'Com os melhores cumprimentos,',
+            data.name
+          ].join('\n');
+
+          window.location.href = 'mailto:inesbrigas@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+      }
+
+      // 4. MODAL DA CENTRAL LEGAL (SEPARADORES + ÂNCORAS NA URL)
+      const legalModal = document.getElementById('legalModal');
+      const legalModalClose = document.getElementById('legalModalClose');
+      const modalTabs = document.querySelectorAll('.modal-tab');
+      const legalPanes = document.querySelectorAll('.legal-pane');
+      const legalTriggers = document.querySelectorAll('[data-legal-open]');
+      const validLegalTabs = ['termos', 'prazos', 'livre-resolucao', 'ral', 'privacidade'];
+
+      function activateLegalTab(tabId) {
+        const target = validLegalTabs.includes(tabId) ? tabId : 'termos';
+
+        modalTabs.forEach(function (tab) {
+          const isMatch = tab.getAttribute('data-tab') === target;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+        });
+
+        legalPanes.forEach(function (pane) {
+          pane.classList.toggle('active', pane.id === 'pane-' + target);
+        });
+      }
+
+      function openLegalModal(tabId) {
+        activateLegalTab(tabId);
+        legalModal.classList.add('open');
+        legalModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLegalModal() {
+        legalModal.classList.remove('open');
+        legalModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        // Limpar hash legal da URL sem saltar o scroll
+        if (validLegalTabs.includes(window.location.hash.replace('#', ''))) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+
+      legalTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          const tabId = trigger.getAttribute('data-legal-open');
+          openLegalModal(tabId);
+        });
+      });
+
+      modalTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateLegalTab(tab.getAttribute('data-tab'));
+        });
+      });
+
+      if (legalModalClose) {
+        legalModalClose.addEventListener('click', closeLegalModal);
+      }
+
+      if (legalModal) {
+        legalModal.addEventListener('click', function (e) {
+          if (e.target === legalModal) {
+            closeLegalModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && legalModal.classList.contains('open')) {
+          closeLegalModal();
+        }
+      });
+
+      function checkHashForLegalModal() {
+        const hash = window.location.hash.replace('#', '');
+        if (validLegalTabs.includes(hash)) {
+          openLegalModal(hash);
+        }
+      }
+
+      window.addEventListener('hashchange', checkHashForLegalModal);
+      checkHashForLegalModal();
+
+      // 5. ANIMAÇÕES SUBTIS DE ENTRADA (INTERSECTION OBSERVER)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
