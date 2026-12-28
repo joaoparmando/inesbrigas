@@ -1,290 +1,569 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inês Brigas — Psicologia Online</title>
-    <meta name="description" content="Consultas de Psicologia Clínica e Acompanhamento Psicológico 100% Online por videochamada segura por Inês Isabel Cristiano Brigas. Informações legais, termos, prazos e contactos.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inês Brigas | Consultas de Psicologia Online</title>
+  <style>
+    :root {
+      --bg: #f8f9f7;
+      --surface: #ffffff;
+      --primary: #3b5c54;
+      --primary-dark: #2a433d;
+      --accent: #e8f0ed;
+      --text: #222927;
+      --muted: #5a6663;
+      --border: #dfe6e3;
+      --radius: 12px;
+      --max-w: 1040px;
+    }
 
-    <!-- Google Fonts: Lora (Serif para títulos) e Inter (Sans-serif para corpo) -->
-<!-- ... existing code ... -->
-            <div class="flex items-center justify-between h-20">
-                <!-- Logótipo / Nome -->
-                <a href="#topo" class="flex flex-col group">
-                    <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight group-hover:text-sage transition-colors">
-                        Inês Brigas
-                    </span>
-                    <span class="text-xs uppercase tracking-widest text-sage font-medium">
-                        Psicologia Online
-                    </span>
-                </a>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-                <!-- Links Desktop -->
-                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-charcoal/80" aria-label="Navegação principal">
-                    <a href="#servicos" class="hover:text-sage transition-colors">Serviços</a>
-                    <a href="#como-funciona" class="hover:text-sage transition-colors">Como Funciona</a>
-                    <a href="#termos" class="hover:text-sage transition-colors">Termos e Condições</a>
-                    <a href="#privacidade" class="hover:text-sage transition-colors">Privacidade</a>
-                    <a href="#contactos" class="px-4 py-2.5 rounded-xl bg-sage text-white hover:bg-sage-dark transition-colors shadow-sm">
-                        Contactos
-                    </a>
-                </nav>
+    html {
+      scroll-behavior: smooth;
+    }
 
-                <!-- Botão Menu Mobile -->
-<!-- ... existing code ... -->
-        <!-- Menu Mobile -->
-        <nav id="mobile-menu" class="hidden lg:hidden bg-white border-b border-mist px-4 pt-2 pb-5 space-y-1 shadow-sm" aria-label="Navegação móvel">
-            <a href="#servicos" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-eucalyptus hover:text-sage-dark">Serviços</a>
-            <a href="#como-funciona" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-eucalyptus hover:text-sage-dark">Como Funciona</a>
-            <a href="#termos" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-eucalyptus hover:text-sage-dark">Termos e Condições</a>
-            <a href="#privacidade" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-eucalyptus hover:text-sage-dark">Privacidade</a>
-            <a href="#contactos" class="mobile-link block px-3 py-3 mt-2 rounded-xl text-base font-medium text-center bg-sage text-white hover:bg-sage-dark">Contactos e Agendamento</a>
-        </nav>
-    </header>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
 
-    <main id="topo">
-        <!-- ==================== SECÇÃO HERO ==================== -->
-        <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-eucalyptus text-sage-dark text-xs sm:text-sm font-medium tracking-wide mb-6">
-                    <span class="w-2 h-2 rounded-full bg-sage"></span>
-                    Consultas Exclusivamente Online por Videochamada Segura
-                </span>
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-charcoal leading-tight tracking-tight mb-6">
-                    Acompanhamento Psicológico 100% Online
-                </h1>
+    a:hover {
+      text-decoration: underline;
+    }
 
-                <p class="max-w-2xl mx-auto text-base sm:text-lg text-charcoal/75 leading-relaxed mb-10">
-                    Um espaço seguro, acessível e confidencial dedicado ao seu bem-estar emocional e saúde mental.
-                    Psicoterapia e acompanhamento psicológico individual realizados <strong>exclusivamente online</strong> por videochamada, a partir de qualquer lugar em Portugal ou no estrangeiro.
-                </p>
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-<!-- ... existing code ... -->
-        <!-- ==================== SERVIÇOS E PREÇÁRIO INDICATIVO ==================== -->
-        <section id="servicos" class="py-16 bg-white border-y border-mist">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-semibold uppercase tracking-widest text-sage mb-2">Serviços 100% Online</p>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mb-3">
-                        Serviços e Preçário Indicativo
-                    </h2>
-                    <p class="text-charcoal/75 text-sm sm:text-base">
-                        Todas as consultas são realizadas exclusivamente por videochamada segura, com duração habitual de 50 minutos e total rigor ético e transparência.
-                    </p>
-                </div>
+    .nav-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <!-- Cartão 1: Avaliação -->
-                    <article class="bg-alabaster rounded-2xl p-6 border border-mist flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-eucalyptus text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                                </svg>
-                            </div>
-                            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">
-                                Avaliação Psicológica Online
-                            </h3>
-                            <p class="text-sm text-charcoal/75 leading-relaxed mb-4">
-                                Sessão inicial de exploração e compreensão das dificuldades atuais, historial clínico e definição de objetivos terapêuticos personalizados.
-                            </p>
-                        </div>
-                        <div class="pt-4 border-t border-mist text-xs text-charcoal/70 flex items-center justify-between">
-                            <span>Duração: ~50 min</span>
-                            <span class="font-medium text-sage-dark">Videochamada</span>
-                        </div>
-                    </article>
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
 
-                    <!-- Cartão 2: Acompanhamento Individual -->
-                    <article class="bg-alabaster rounded-2xl p-6 border border-mist flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-eucalyptus text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                </svg>
-                            </div>
-                            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">
-                                Acompanhamento Individual
-                            </h3>
-                            <p class="text-sm text-charcoal/75 leading-relaxed mb-4">
-                                Sessões continuadas de psicoterapia online orientadas para ansiedade, stress, gestão emocional, autoestima e desenvolvimento pessoal.
-                            </p>
-                        </div>
-                        <div class="pt-4 border-t border-mist text-xs text-charcoal/70 flex items-center justify-between">
-                            <span>Duração: ~50 min</span>
-                            <span class="font-medium text-sage-dark">Videochamada</span>
-                        </div>
-                    </article>
+    .brand span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: block;
+    }
 
-                    <!-- Cartão 3: Aconselhamento -->
-                    <article class="bg-alabaster rounded-2xl p-6 border border-mist flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-eucalyptus text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                                </svg>
-                            </div>
-                            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">
-                                Aconselhamento Psicológico
-                            </h3>
-                            <p class="text-sm text-charcoal/75 leading-relaxed mb-4">
-                                Apoio focado em transições de vida, tomada de decisão ou momentos pontuais de maior exigência pessoal ou profissional.
-                            </p>
-                        </div>
-                        <div class="pt-4 border-t border-mist text-xs text-charcoal/70 flex items-center justify-between">
-                            <span>Duração: ~50 min</span>
-                            <span class="font-medium text-sage-dark">Videochamada</span>
-                        </div>
-                    </article>
-                </div>
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
 
-                <!-- Honorários e Meios de Pagamento -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- ... existing code ... -->
-                    <div class="bg-eucalyptus/60 rounded-2xl p-6 border border-mist">
-                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Meios de Pagamento Aceites</h3>
-                        <p class="text-sm text-charcoal/80 leading-relaxed mb-3">
-                            Os pagamentos são processados de forma segura e transparente, com emissão de fatura-recibo eletrónica após boa cobrança:
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1.5 rounded-lg bg-white border border-mist text-xs font-semibold text-charcoal">MB WAY (via ifthenpay)</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-white border border-mist text-xs font-semibold text-charcoal">Transferência Bancária</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-white border border-mist text-xs font-semibold text-charcoal">Revolut</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    nav a {
+      color: var(--text);
+      font-weight: 500;
+    }
 
-        <!-- ==================== COMO FUNCIONA ==================== -->
-        <section id="como-funciona" class="scroll-mt-20 py-16 bg-alabaster border-b border-mist">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-semibold uppercase tracking-widest text-sage mb-2">Processo Simples</p>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mb-3">
-                        Como Funciona
-                    </h2>
-                    <p class="text-charcoal/75 text-sm sm:text-base">
-                        Todo o processo — desde a marcação até à realização da consulta — decorre de forma simples, segura e 100% online.
-                    </p>
-                </div>
+    nav a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-2xl p-6 border border-mist shadow-sm">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-eucalyptus text-sage-dark font-semibold text-sm mb-4">1</span>
-                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Marcação Prévia</h3>
-                        <p class="text-sm text-charcoal/75 leading-relaxed">
-                            Entre em contacto por e-mail, telefone ou WhatsApp para combinarmos o melhor horário e a tipologia de acompanhamento.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 border border-mist shadow-sm">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-eucalyptus text-sage-dark font-semibold text-sm mb-4">2</span>
-                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Link e Pagamento</h3>
-                        <p class="text-sm text-charcoal/75 leading-relaxed">
-                            Antes da sessão, recebe os dados para pagamento online (MB WAY, Transferência ou Revolut) e o link privado da videochamada.
-                        </p>
-                    </div>
-                    <div class="bg-white rounded-2xl p-6 border border-mist shadow-sm">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-eucalyptus text-sage-dark font-semibold text-sm mb-4">3</span>
-                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Consulta 100% Online</h3>
-                        <p class="text-sm text-charcoal/75 leading-relaxed">
-                            A sessão realiza-se na data e hora acordadas (habitualmente entre 1 e 7 dias após confirmação). Pode reagendar ou cancelar sem custos até 24 horas antes.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--accent) 0%, var(--bg) 100%);
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
 
-        <!-- ==================== INFORMAÇÕES LEGAIS OBRIGATÓRIAS ==================== -->
-        <section class="py-16 sm:py-20">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <p class="text-xs font-semibold uppercase tracking-widest text-sage mb-2">Transparência e Conformidade</p>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mb-3">
-                        Informações Legais e Condições Gerais
-                    </h2>
-                    <p class="text-sm sm:text-base text-charcoal/75">
-                        Todas as informações legais exigidas pela legislação portuguesa para a prestação de serviços à distância encontram-se abaixo para consulta direta.
-                    </p>
-                </div>
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-                <!-- 1. IDENTIFICAÇÃO DO PRESTADOR DE SERVIÇOS -->
-<!-- ... existing code ... -->
-                <!-- 2. TERMOS E CONDIÇÕES -->
-                <article id="termos" class="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-8 border border-mist shadow-sm">
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="w-8 h-8 rounded-lg bg-eucalyptus text-sage-dark font-semibold text-sm flex items-center justify-center">2</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-                            Termos e Condições
-                        </h3>
-                    </div>
-                    <div class="space-y-4 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                        <p>
-                            <strong>2.1. Âmbito:</strong> Os presentes Termos e Condições regulam a prestação de serviços de psicologia clínica e acompanhamento psicológico realizados <strong>exclusivamente online</strong> por Inês Isabel Cristiano Brigas a clientes particulares.
-                        </p>
-                        <p>
-                            <strong>2.2. Marcação e Confirmação:</strong> O agendamento de consultas é efetuado mediante contacto prévio (e-mail, telefone ou WhatsApp) e considera-se confirmado após acordo mútuo sobre a data, hora e valor da sessão.
-                        </p>
-                        <p>
-                            <strong>2.3. Pagamentos e Faturação Eletrónica:</strong> O pagamento pode ser realizado através de MB WAY (processado via ifthenpay), Transferência Bancária ou Revolut. Após confirmação do pagamento, é emitida a respetiva fatura-recibo eletrónica no Portal das Finanças com a menção <em>"IVA — Isento ao abrigo do artigo 9.º do CIVA"</em>.
-                        </p>
-                        <p>
-                            <strong>2.4. Reagendamento e Cancelamento:</strong> Qualquer pedido de reagendamento ou cancelamento de uma consulta já marcada deverá ser comunicado com uma antecedência mínima de <strong>24 horas</strong> relativamente à hora agendada, sem quaisquer custos. Cancelamentos efetuados com menos de 24 horas de antecedência ou faltas sem aviso prévio poderão implicar a perda do direito ao reembolso ou a cobrança do valor da sessão reservada, salvo motivo de força maior devidamente justificado.
-                        </p>
-                        <p>
-                            <strong>2.5. Confidencialidade e Sigilo Profissional:</strong> Todo o acompanhamento psicológico online é regido pelo mais estrito sigilo profissional, em conformidade com o Código Deontológico da Ordem dos Psicólogos Portugueses e a legislação aplicável.
-                        </p>
-                        <p>
-                            <strong>2.6. Lei Aplicável:</strong> Os presentes Termos e Condições regem-se integralmente pela lei portuguesa.
-                        </p>
-                    </div>
-                </article>
+    .badge {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
 
-                <!-- 3. PRAZOS E CONDIÇÕES DE PRESTAÇÃO DE SERVIÇOS -->
-                <article id="prazos" class="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-8 border border-mist shadow-sm">
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="w-8 h-8 rounded-lg bg-eucalyptus text-sage-dark font-semibold text-sm flex items-center justify-center">3</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-                            Prazos e Condições de Prestação de Serviços
-                        </h3>
-                    </div>
-                    <div class="space-y-4 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                        <p>
-                            <strong>3.1. Destinos e Destinatários:</strong> As consultas são prestadas <strong>exclusivamente online</strong> (em língua portuguesa) a utentes particulares residentes em <strong>Portugal Continental</strong>, <strong>Região Autónoma da Madeira</strong>, <strong>Região Autónoma dos Açores</strong>, bem como a cidadãos residentes no <strong>estrangeiro</strong>, sem quaisquer custos adicionais de envio ou deslocação.
-                        </p>
-                        <p>
-                            <strong>3.2. Prazo de Prestação do Serviço:</strong> A consulta é agendada de comum acordo após o pedido de marcação, sendo prestada na data e hora confirmadas. Em caso de pagamento antecipado, o prazo máximo habitual entre a confirmação/pagamento e a realização efetiva da sessão é de <strong>1 a 7 dias</strong>, salvo agendamento para data posterior expressamente solicitado pelo cliente.
-                        </p>
-                        <p>
-                            <strong>3.3. Acesso às Consultas Online:</strong> O link de acesso à plataforma de videochamada segura é enviado ao cliente por e-mail ou mensagem antes da consulta (com a antecedência mínima de 1 hora antes do início da sessão).
-                        </p>
-                    </div>
-                </article>
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
 
-                <!-- 4. DIREITO DE LIVRE RESOLUÇÃO -->
-<!-- ... existing code ... -->
-                        <div class="p-4 rounded-xl bg-alabaster border border-mist text-sm">
-                            <p class="font-semibold text-charcoal mb-1">Exceção legal aplicável a serviços já prestados (Artigo 17.º, n.º 1, alínea a) do DL n.º 24/2014):</p>
-                            <p class="text-charcoal/80">
-                                O direito de livre resolução não se aplica após a prestação integral do serviço (realização efetiva da consulta online), quando a execução tenha tido início antes do termo do prazo de 14 dias com o prévio consentimento expresso do consumidor e com o reconhecimento de que perde o direito de livre resolução uma vez integralmente prestado o serviço.
-                            </p>
-                        </div>
-                        <p>
-                            <strong>Reembolsos:</strong> Em caso de exercício válido do direito de livre resolução antes da realização da consulta, todos os pagamentos efetuados serão reembolsados no prazo máximo de <strong>14 dias de calendário</strong> a contar da data em que for comunicada a decisão, utilizando o mesmo meio de pagamento empregue na transação inicial, sem quaisquer custos para o consumidor.
-                        </p>
-                    </div>
-                </article>
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+    }
 
-                <!-- 5. RESOLUÇÃO ALTERNATIVA DE LITÍGIOS DE CONSUMO (RAL) -->
-<!-- ... existing code ... -->
-                        <ul class="list-disc pl-5 space-y-1.5">
-                            <li><strong>Dados de identificação e contacto</strong> (nome, e-mail, telefone): utilizados para agendamento, gestão e comunicação relativa às consultas online (<em>execução de contrato</em> — art.º 6.º, n.º 1, al. b) do RGPD).</li>
-                            <li><strong>Dados de faturação</strong> (nome, NIF, morada): utilizados para emissão de fatura-recibo e cumprimento de deveres fiscais (<em>obrigação legal</em> — art.º 6.º, n.º 1, al. c) do RGPD).</li>
-                            <li><strong>Dados de saúde / clínicos:</strong> recolhidos exclusivamente em contexto de consulta online e tratados sob estrito sigilo profissional para efeitos de diagnóstico e prestação de cuidados de saúde psicológica (<em>art.º 9.º, n.º 2, al. h) do RGPD</em>).</li>
-                        </ul>
-                        <p>
-                            <strong>7.3. Prazo de Conservação:</strong> Os dados de faturação são conservados pelo prazo legal de <strong>10 anos</strong> por imposição fiscal. Os restantes dados e registos clínicos são conservados apenas pelo período estritamente necessário à prestação dos cuidados de saúde e ao cumprimento dos prazos legais e deontológicos aplicáveis.
-                        </p>
-<!-- ... existing code ... -->
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 680px;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Legal & Info Boxes */
+    .legal-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .legal-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .legal-card p,
+    .legal-card li {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .legal-card ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-item span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .ral-box {
+      background: var(--accent);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-top: 0.75rem;
+    }
+
+    .reclamacoes-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      background: #1b365d;
+      color: #ffffff;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .reclamacoes-btn:hover {
+      background: #122540;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #dce6e3;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 3rem 1.25rem 2.5rem;
+      }
+      section {
+        padding: 2.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        Inês Brigas
+        <span>Psicologia Clínica Online</span>
+      </div>
+      <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#termos">Termos e Prazos</a>
+        <a href="#privacidade">Privacidade</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="badge">Atendimento 100% Online · Videochamada Segura</span>
+      <h1>Acompanhamento Psicológico Online</h1>
+      <p>
+        Espaço confidencial de avaliação, intervenção e aconselhamento psicológico,
+        realizado exclusivamente em formato online para adultos e jovens adultos,
+        com total privacidade e flexibilidade.
+      </p>
+      <div class="btn-group">
+        <a href="mailto:inesbrigas@gmail.com?subject=Pedido%20de%20Marca%C3%A7%C3%A3o%20de%20Consulta%20Online" class="btn btn-primary">
+          Marcar Consulta por E-mail
+        </a>
+        <a href="tel:+351916617191" class="btn btn-secondary">
+          Contacto: +351 916 617 191
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <h2>Serviços Prestados</h2>
+    <p class="section-subtitle">
+      Todas as sessões decorrem em formato 100% online através de plataforma de videochamada encriptada, com duração aproximada de 50 minutos.
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Avaliação Psicológica Online</h3>
+        <p>
+          Sessão inicial dedicada à compreensão do pedido, historial clínico e definição de objetivos terapêuticos personalizados.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Acompanhamento Individual</h3>
+        <p>
+          Intervenção psicológica continuada (semanal ou quinzenal) orientada para gestão emocional, ansiedade, stress, autoestima e transições de vida.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Aconselhamento Psicológico</h3>
+        <p>
+          Sessões focadas em questões pontuais, tomada de decisão, desenvolvimento pessoal e estratégias práticas de bem-estar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como Funciona</h2>
+    <p class="section-subtitle">Processo simples e transparente desde a marcação até à realização da consulta.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Agendamento</h3>
+        <p>
+          O cliente solicita a marcação através do e-mail ou contacto telefónico, definindo-se em conjunto o dia e a hora da sessão online.
+        </p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Pagamento Seguro</h3>
+        <p>
+          Após confirmação da disponibilidade, é enviado o pedido de pagamento (MB WAY, transferência bancária ou outros meios acordados) com emissão de fatura-recibo (isenta de IVA nos termos do Art.º 9.º do CIVA).
+        </p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Realização da Consulta</h3>
+        <p>
+          O link de acesso à videochamada é enviado para o e-mail do cliente antes da hora agendada, garantindo total confidencialidade.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contactos" class="legal-section">
+    <h2>Identificação do Prestador de Serviços</h2>
+    <p class="section-subtitle">Informação fiscal e contactos oficiais para efeitos legais e de faturação.</p>
+    <div class="legal-card">
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Denominação Fiscal</strong>
+          <span>Inês Isabel Cristiano Brigas (ENI)</span>
+        </div>
+        <div class="info-item">
+          <strong>NIF</strong>
+          <span>250 398 389</span>
+        </div>
+        <div class="info-item">
+          <strong>Atividade / Regime Fiscal</strong>
+          <span>Psicólogos (CIRS 1010) · Isento de IVA ao abrigo do Art.º 9.º do CIVA</span>
+        </div>
+        <div class="info-item">
+          <strong>Morada Fiscal</strong>
+          <span>Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, Portugal</span>
+        </div>
+        <div class="info-item">
+          <strong>Telefone</strong>
+          <span><a href="tel:+351916617191">+351 916 617 191</a></span>
+        </div>
+        <div class="info-item">
+          <strong>Endereço de E-mail</strong>
+          <span><a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termos" class="legal-section">
+    <h2>Informação Legal Obrigatória</h2>
+    <p class="section-subtitle">
+      Termos e Condições, Prazos de Prestação de Serviços, Livre Resolução, RAL e Livro de Reclamações.
+    </p>
+
+    <div class="legal-card">
+      <h3>1. Termos e Condições de Prestação de Serviços</h3>
+      <ul>
+        <li>Os serviços disponibilizados consistem exclusivamente em consultas de psicologia em formato online, prestadas por Inês Isabel Cristiano Brigas.</li>
+        <li>Os valores das consultas variam consoante a tipologia do serviço (entre 10,00 € e 70,00 €), sendo o valor exato sempre comunicado e confirmado previamente ao cliente antes do agendamento definitivo.</li>
+        <li>Os serviços de psicologia estão isentos de IVA ao abrigo do artigo 9.º do Código do IVA (CIVA). Após cada pagamento é emitida a respetiva fatura-recibo eletrónica através do Portal das Finanças.</li>
+        <li>Os meios de pagamento aceites incluem MB WAY (processado via ifthenpay) e transferência bancária.</li>
+        <li>O cliente compromete-se a garantir uma ligação de internet estável e um local privado para a realização da sessão online.</li>
+      </ul>
+    </div>
+
+    <div class="legal-card">
+      <h3>2. Prazos e Condições de Prestação do Serviço</h3>
+      <ul>
+        <li><strong>Destino / Destinatários:</strong> Serviços prestados à distância (100% online) para clientes residentes em Portugal e no estrangeiro (língua portuguesa).</li>
+        <li><strong>Prazo de prestação:</strong> A consulta é agendada para a data e hora acordadas com o cliente, normalmente num prazo entre 1 e 7 dias úteis após o pedido de marcação. O link de acesso à videochamada é disponibilizado até 24 horas antes da sessão (ou de imediato em marcações para o próprio dia).</li>
+        <li><strong>Reagendamentos e cancelamentos:</strong> Alterações ou cancelamentos devem ser comunicados por e-mail ou telefone com uma antecedência mínima de 24 horas face à hora marcada. Cancelamentos efetuados com menos de 24 horas de antecedência ou faltas sem aviso prévio poderão estar sujeitos à cobrança da sessão reservada.</li>
+      </ul>
+    </div>
+
+    <div class="legal-card">
+      <h3>3. Direito de Livre Resolução (Decreto-Lei n.º 24/2014, de 14 de fevereiro)</h3>
+      <p>
+        Nos termos do artigo 10.º do Decreto-Lei n.º 24/2014, de 14 de fevereiro (contratos celebrados à distância), o consumidor tem o direito de resolver livremente o contrato no prazo de <strong>14 dias de calendário</strong> a contar da data da celebração do contrato, sem necessidade de indicar o motivo.
+      </p>
+      <p>
+        Para exercer o direito de livre resolução, o cliente deve comunicar a sua decisão de forma inequívoca por escrito para o endereço de e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>. Em caso de resolução válida antes da prestação do serviço, o reembolso integral do montante pago será efetuado pelo mesmo meio de pagamento utilizado na transação inicial, no prazo máximo de 14 dias.
+      </p>
+      <p>
+        <strong>Exceção legal (Artigo 17.º, n.º 1, alínea a) do DL n.º 24/2014):</strong> O direito de livre resolução não se aplica após a consulta ter sido integralmente prestada, quando a execução tenha tido início com o prévio consentimento expresso do consumidor e com o reconhecimento de que perde o direito de livre resolução se o contrato tiver sido plenamente executado.
+      </p>
+    </div>
+
+    <div class="legal-card">
+      <h3>4. Resolução Alternativa de Litígios de Consumo (RAL)</h3>
+      <p>
+        Em caso de litígio de consumo, nos termos da Lei n.º 144/2015, de 8 de setembro, o consumidor pode recorrer a uma Entidade de Resolução Alternativa de Litígios de Consumo (RAL). A entidade territorialmente competente para a área de Matosinhos / Grande Porto é:
+      </p>
+      <div class="ral-box">
+        <strong>CICAP — Centro de Informação de Consumo e Arbitragem do Porto</strong><br />
+        Rua Damião de Góis, 31, Loja 6, 4050-225 Porto<br />
+        Telefone: +351 225 508 349 / +351 225 029 791 | E-mail: cicap@cicap.pt<br />
+        Website: <a href="https://www.cicap.pt" target="_blank" rel="noopener noreferrer">www.cicap.pt</a>
+      </div>
+      <p style="margin-top: 0.75rem;">
+        Mais informações no Portal do Consumidor em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener noreferrer">www.consumidor.gov.pt</a>.
+      </p>
+    </div>
+
+    <div class="legal-card">
+      <h3>5. Livro de Reclamações Eletrónico</h3>
+      <p>
+        Em cumprimento da legislação em vigor, disponibiliza-se o acesso direto à Plataforma do Livro de Reclamações Eletrónico:
+      </p>
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer" class="reclamacoes-btn">
+        Aceder ao Livro de Reclamações Eletrónico
+      </a>
+    </div>
+
+    <div class="legal-card" id="privacidade">
+      <h3>6. Política de Privacidade e Proteção de Dados (RGPD)</h3>
+      <p>
+        <strong>Responsável pelo Tratamento:</strong> Inês Isabel Cristiano Brigas (NIF 250398389), com domicílio fiscal em Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta, contactável através de <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>.
+      </p>
+      <ul>
+        <li><strong>Finalidade e fundamento jurídico:</strong> Os dados pessoais recolhidos (nome, contactos, NIF para faturação e dados clínicos estritamente necessários) destinam-se exclusivamente à gestão de marcações, prestação de cuidados psicológicos, cumprimento de obrigações fiscais e gestão de pagamentos (Regulamento (UE) 2016/679 — RGPD e Lei n.º 58/2019).</li>
+        <li><strong>Sigilo profissional:</strong> Toda a informação partilhada em contexto clínico está protegida pelo estrito dever de sigilo profissional da psicologia.</li>
+        <li><strong>Partilha com terceiros:</strong> Os dados não são vendidos nem cedidos a terceiros para fins comerciais, sendo apenas transmitidos quando legalmente obrigatório (Autoridade Tributária) ou estritamente necessário ao processamento de pagamentos (ex.: ifthenpay).</li>
+        <li><strong>Prazo de conservação:</strong> Os dados de faturação são conservados pelo prazo legal obrigatório de 10 anos; os restantes dados apenas durante o período necessário à prestação do serviço e cumprimento de obrigações legais.</li>
+        <li><strong>Direitos do titular:</strong> Pode exercer a qualquer momento os direitos de acesso, retificação, apagamento, limitação ou oposição ao tratamento através do e-mail <a href="mailto:inesbrigas@gmail.com">inesbrigas@gmail.com</a>, assistindo-lhe ainda o direito de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">www.cnpd.pt</a>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Inês Isabel Cristiano Brigas</strong> · Psicologia Clínica Online · NIF 250398389<br />
+        Rua Nova do Seixo 661, 2º Frt. Ctº Esq., 4465-216 São Mamede de Infesta · +351 916 617 191 · inesbrigas@gmail.com
+      </div>
+      <div class="footer-links">
+        <a href="#termos">Termos e Condições</a>
+        <a href="#privacidade">Política de Privacidade</a>
+        <a href="https://www.cicap.pt" target="_blank" rel="noopener noreferrer">RAL (CICAP)</a>
+        <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer">Livro de Reclamações</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
